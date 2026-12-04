@@ -76,3 +76,4 @@ class SyndromeCorrArbiter(nn.Module):
         h_mean = global_mean_pool(x, data.batch)
         h = torch.cat([h_add, h_mean], dim=-1)
         return self.head(h).squeeze(-1)
+        
