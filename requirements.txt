@@ -1,0 +1,6 @@
+stim>=1.13.0
+pymatching>=2.2.0
+torch>=2.1.0
+torch_geometric>=2.5.0
+numpy>=1.24.0
+scipy>=1.11.0
