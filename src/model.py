@@ -18,7 +18,12 @@ class ResidualGINEBlock(nn.Module):
         self.act = nn.GELU()
         self.drop = nn.Dropout(dropout)
 
-    def forward(self, x: torch.Tensor, edge_index: torch.Tensor, edge_attr: torch.Tensor) -> torch.Tensor:
+    def forward(
+        self,
+        x: torch.Tensor,
+        edge_index: torch.Tensor,
+        edge_attr: torch.Tensor,
+    ) -> torch.Tensor:
         h = self.conv(x, edge_index, edge_attr)
         h = self.norm(h)
         h = self.act(h)
@@ -28,7 +33,7 @@ class ResidualGINEBlock(nn.Module):
 
 class SyndromeCorrArbiter(nn.Module):
     """
-    Calibrated binary validity arbiter predicting logit P(MWPM fails | S, M).
+    Calibrated binary validity arbiter predicting logit P(CorrMWPM fails | S, M).
     Uses LayerNorm before the final MLP to prevent additive-pooling saturation at d >= 5.
     """
 
